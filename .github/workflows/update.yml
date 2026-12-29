@@ -1,0 +1,24 @@
+name: Copy the latest game
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+  push: { paths: [".github/workflows/update.yml", "tools/update.sh"] }
+permissions: { contents: write, pages: write }
+concurrency: update
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git clone -q --depth 1 https://github.com/65n9skhhd8-collab/butterclaw /tmp/game
+          tools/update.sh /tmp/game
+          git add -A
+          if git diff --cached --quiet; then echo "Already up to date"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Copy the latest game ($(git -C /tmp/game rev-parse --short HEAD))"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+        env: { GH_TOKEN: "${{ github.token }}" }
