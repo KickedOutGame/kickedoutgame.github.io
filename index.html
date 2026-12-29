@@ -49,6 +49,7 @@ button:focus-visible{outline:4px solid #1f5fa8;outline-offset:2px}
 #stamp.hi2{top:16%;font-size:clamp(30px,10vw,54px);border-width:6px}
 #total{display:flex;align-items:baseline;gap:8px;font:400 clamp(64px,20vw,92px)/1 Anton,Impact,sans-serif}#total small{font-size:.36em}
 .res{margin:12px 0 0;padding:0;list-style:none;border-top:3px solid var(--ink)}.res li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:2px solid #1c141122;font-size:15px;line-height:1.25}.res b{display:grid;place-items:center;height:34px;border:3px solid var(--ink);font:400 20px/1 Anton,Impact,sans-serif}.res .g{background:#5fbf83}.res .y{background:#ffd53d}.res .r{background:#e2574a}.res a{color:inherit}
+#intro{position:absolute;top:62px;left:14px;right:14px;text-align:center;pointer-events:none;text-wrap:balance}#intro b{display:block;font:400 clamp(38px,11.5vw,58px)/1.04 Anton,Impact,sans-serif;color:#ffd53d;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}#intro span{display:inline-block;margin-top:8px;padding:5px 11px;background:var(--ink);color:#fffdf4;font-weight:700;font-size:16px;line-height:1.25}
 #cv:focus-visible{outline:4px solid #1f5fa8;outline-offset:-4px}
 @media (max-height:680px){.pic{width:56px;height:56px}#num{font-size:56px}.opt{min-height:46px;font-size:16px}.hi u{min-height:48px}.hi b{font-size:22px}.chip{min-height:46px}}
 </style>
@@ -57,7 +58,7 @@ button:focus-visible{outline:4px solid #1f5fa8;outline-offset:2px}
 <div id="game">
   <canvas id="cv" aria-hidden="true"></canvas><div id="poster" hidden aria-hidden="true"></div>
   <div id="top"><div id="where"></div><div id="pips" role="img" hidden></div><button id="sound"></button></div>
-  <div id="stamp" hidden></div><div id="play" hidden></div><div id="card" hidden></div><p id="live" aria-live="polite"></p>
+  <div id="intro" hidden></div><div id="stamp" hidden></div><div id="play" hidden></div><div id="card" hidden></div><p id="live" aria-live="polite"></p>
 </div>
 <script>
 /* ---------- Settings for your own site ---------- */
@@ -95,8 +96,10 @@ const G={
 let today=()=>{const d=new Date();return Math.max(1,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,29))/864e5)+1)};
 let save={};try{save=JSON.parse(localStorage.getItem('butterclaw-world'))||{}}catch{}
 save.days=save.days||{};save.got=save.got||{};const store=()=>{try{localStorage.setItem('butterclaw-world',JSON.stringify(save))}catch{}};
-let DAY=today(),T=G.day(DAY),D=DINNERS[0];const rec=()=>save.days[DAY]=save.days[DAY]||{s:[]},done=n=>save.days[n]?.s.length===5;
-function streak(){let n=done(DAY)?DAY:DAY-1,k=0;while(done(n)){k++;n--}return k}
+let DAY=today(),T=G.day(DAY),D=DINNERS[0];const rec=()=>save.days[DAY]=save.days[DAY]||{s:[]},done=n=>save.days[n]?.s.length===5,missed=()=>{for(let d=today()-1;d>0&&d>today()-DAYS.length;d--)if(!done(d))return d;return 0};
+const onTime=n=>done(n)&&!save.days[n].late;
+function streak(){let n=today(),k=0;if(!onTime(n))n--;while(onTime(n)){k++;n--}return k}
+const until=()=>{const a=new Date(),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+1),m=Math.max(1,Math.ceil((b-a)/6e4));return m<60?`${m} min`:`${Math.floor(m/60)} hr ${m%60} min`};
 const dare=location.hash.match(/^#d(\d+)-(\d+)$/),dared=dare&&+dare[2]<=100?{day:+dare[1],score:+dare[2]}:null;
 
 /* ---------- The map ---------- */
@@ -162,12 +165,15 @@ function pips(){const s=rec().s,on=state!=='start'&&state!=='end';$('pips').hidd
 const stamp=(t,col,up)=>{const s=$('stamp');s.hidden=true;void s.offsetWidth;s.textContent=t;s.style.color=col;s.className=up?'hi2':'';s.hidden=false};
 const panel=h=>{$('card').hidden=true;$('stamp').hidden=true;$('play').hidden=false;$('play').innerHTML=h};
 function home(){
-  state='start';n=rec().s.length;answer=pin=null;V=clampV({x:10,y:15,z:0});$('where').textContent='';$('play').hidden=true;$('stamp').hidden=true;$('poster').hidden=true;$('card').hidden=false;const first=!Object.keys(save.days).some(k=>save.days[k].s.length);
+  $('intro').hidden=true;  state='start';n=rec().s.length;answer=pin=null;V=clampV({x:10,y:15,z:0});$('where').textContent='';$('play').hidden=true;$('stamp').hidden=true;$('poster').hidden=true;$('card').hidden=false;const first=!Object.keys(save.days).some(k=>save.days[k].s.length);
   $('card').innerHTML=`<h1 style="font-size:clamp(38px,11.5vw,60px)">${dared&&!n?`Your friend got ${dared.score}. Beat it.`:'How worldly are you?'}</h1><p>${n?`You're at stop ${n+1} of 5.`:first||dared?'Five stops around the world. No two alike. One score out of 100.':`Trip ${DAY}. Five new stops.`}</p><button class="w red" id="go">${n?'Keep going':'Start the test'}</button>`;
   $('go').onclick=()=>{wake();if(!n){hit('start');if(dared)hit('start-from-friend')}stop()};pips();size();V=clampV({x:10,y:15,z:0});
 }
+// Someone new lands in the first question, with no title screen to get past.
+function welcome(){stop();$('intro').innerHTML=`<b>${dared?`Your friend got ${dared.score}. Beat it.`:'How worldly are you?'}</b><span>Five stops. One score. Tap the map.</span>`;$('intro').hidden=false}
+function begin(){if($('intro').hidden)return;$('intro').hidden=true;hit('start');if(dared)hit('start-from-friend')}
 function stop(){
-  n=rec().s.length;if(n>=5)return end();const k=STOPS[n];state=k;busy=false;me={fly:false,scared:0,t:0};anger=0;hole=null;mood=.15;answer=pin=null;$('where').textContent={map:'Find it',say:T.say.lang,table:'',hello:'Hello',number:'How many?'}[k];
+  $('intro').hidden=true;  n=rec().s.length;if(n>=5)return end();const k=STOPS[n];state=k;busy=false;me={fly:false,scared:0,t:0};anger=0;hole=null;mood=.15;answer=pin=null;$('where').textContent={map:'Find it',say:T.say.lang,table:'',hello:'Hello',number:'How many?'}[k];
   $('poster').hidden=!['say','number'].includes(k);if(!$('poster').hidden)$('poster').innerHTML=icon(T[k].pic);PLAY[k]();pips();size();if(k==='map')V=clampV({x:10,y:15,z:0});live($('q')?.innerText||'');
 }
 const PLAY={
@@ -205,7 +211,7 @@ function drop(i){
 const ISO={japan:'JPN',italy:'ITA',ethiopia:'ETH',georgia:'GEO',france:'FRA',korea:'KOR',thailand:'THA',mexico:'MEX',morocco:'MAR'};
 // p points, what they learn, [word, color], countries to color in, rude: out the window he goes
 function finish(p,fact,w,got,rude){
-  const r=rec();r.s.push(p);got.forEach(id=>{if(PLACE[id])save.got[id]=1});if(p<20){(r.miss=r.miss||{})[n]=1}store();w=w||G.word(p);me.scared=p<7?1:0;if(p<7)shake=1;if(p>=14)burst(cw/2,Math.min(tableY,mapH)*.55,22,['#ffd53d','#fffdf4','#cf2f1b'],240);sfx(p>=14?2:p>=7?1:0);stamp(w[0],w[1],state==='map');state='after';pips();
+  const r=rec();r.s.push(p);if(DAY<today())r.late=1;got.forEach(id=>{if(PLACE[id])save.got[id]=1});if(p<20){(r.miss=r.miss||{})[n]=1}store();w=w||G.word(p);me.scared=p<7?1:0;if(p<7)shake=1;if(p>=14)burst(cw/2,Math.min(tableY,mapH)*.55,22,['#ffd53d','#fffdf4','#cf2f1b'],240);sfx(p>=14?2:p>=7?1:0);stamp(w[0],w[1],state==='map');state='after';pips();
   $('q')?.remove();document.querySelector('.row')?.remove();const last=r.s.length===5;hit('stop-'+r.s.length);if(last)hit('score-'+Math.min(9,Math.floor(G.sum(r.s)/10))+'0s');$('play').insertAdjacentHTML('beforeend',`<div id="after"><p><span style="color:${G.word(p)[1]}">+${p}.</span> ${esc(fact)}</p><button id="next" class="${last||rude?'red':''}">${last?'See your score':rude?'Uh oh':'Next stop'}</button></div>`);live(`${w[0]}. ${p} points. ${fact}`);
   cv.removeAttribute('role');cv.tabIndex=-1;$('next').onclick=()=>{wake();if(rude)return eject();if(last)ads.between().then(()=>{end();sfx('win')});else stop()};$('next').focus({preventScroll:true});size();
 }
@@ -216,12 +222,12 @@ function eject(){
   setTimeout(stop,calm.matches?60:1900);
 }
 function end(){
-  state='end';n=5;const s=rec().s,t=G.sum(s),[k,line]=G.rank(t),st=streak(),got=Object.keys(save.got).length;$('where').textContent='';$('play').hidden=true;$('stamp').hidden=true;$('poster').hidden=true;$('card').hidden=false;me.fly=false;pin=answer=null;
-  const m=DINNERS.find(d=>d.id===T.table[0]).m[T.table[1]],what=[T.map.fact,`${T.say.lang}, "${T.say.q}": ${T.say.a.find(a=>a[1])[0].toLowerCase()}.`,m.a.find(a=>a[1]===2)[2],T.hello.map(h=>`${h[0]} is ${h[1]}`).join(', ')+'.',T.number.fact],src=[T.map.src,T.say.src,m.src,HELLO_SRC,T.number.src];
-  $('card').innerHTML=`<div id="total">${t}<small>out of 100</small></div><h2 style="font-size:clamp(28px,8vw,40px)">${k}</h2><p>${line}${dared&&dared.day===DAY?t>dared.score?` You beat your friend by ${t-dared.score}.`:t===dared.score?' Dead even with your friend.':` Your friend is ahead by ${dared.score-t}.`:''}</p><button class="w red" id="share">Send your score</button><ul class="res">${s.map((p,i)=>`<li><b class="${G.color(p)}">${p}</b><span>${esc(what[i])} <a href="${src[i]}" target="_blank" rel="noopener">Source</a></span></li>`).join('')}</ul><p class="small">${got?`${got} ${got===1?'country':'countries'} colored in on your map. `:'Get one right and its country gets colored in on your map. '}${st>1?`${st} days in a row. `:''}Five new stops at midnight.</p>`;
+  $('intro').hidden=true;state='end';n=5;const back=DAY<today(),old=missed(),s=rec().s,t=G.sum(s),[k,line]=G.rank(t),st=streak(),got=Object.keys(save.got).length;$('where').textContent='';$('play').hidden=true;$('stamp').hidden=true;$('poster').hidden=true;$('card').hidden=false;me.fly=false;pin=answer=null;
+  const m=DINNERS.find(d=>d.id===T.table[0]).m[T.table[1]],what=[T.map.fact,`${T.say.lang}, "${T.say.q}": ${T.say.a.find(a=>a[1])[0].toLowerCase()}`.replace(/([^?])$/,'$1.'),m.a.find(a=>a[1]===2)[2],T.hello.map(h=>`${h[0]} is ${h[1]}`).join(', ')+'.',T.number.fact],src=[T.map.src,T.say.src,m.src,HELLO_SRC,T.number.src];
+  $('card').innerHTML=`<div id="total">${t}<small>out of 100</small></div><h2 style="font-size:clamp(28px,8vw,40px)">${k}</h2><p>${line}${dared&&dared.day===DAY?t>dared.score?` You beat your friend by ${t-dared.score}.`:t===dared.score?' Dead even with your friend.':` Your friend is ahead by ${dared.score-t}.`:''}</p><button class="w red" id="share">Challenge a friend</button>${back?`<button class="w" id="now">Back to today</button>`:old?`<button class="w" id="old">Play day ${old}, which you missed</button>`:''}<ul class="res">${s.map((p,i)=>`<li><b class="${G.color(p)}">${p}</b><span>${esc(what[i])} <a href="${src[i]}" target="_blank" rel="noopener">Source</a></span></li>`).join('')}</ul><p class="small">${got?`${got} ${got===1?'country':'countries'} colored in on your map. `:'Get one right and its country gets colored in on your map. '}${st>1?`${st} days in a row. `:''}${back?'':`Next trip in ${until()}.`}</p>`;if(back)$('now').onclick=open;else if(old)$('old').onclick=()=>{hit('old-day');visit(old)};
   live($('card').innerText);$('share').onclick=share;$('card').scrollTop=0;pips();size();V=clampV({x:10,y:15,z:0});$('share').focus({preventScroll:true});
 }
-function text(){const s=rec().s,t=G.sum(s);return`Butterclaw World Test #${DAY}\n${t}/100. ${G.rank(t)[0]}.\n${s.map(p=>({g:'\u{1F7E9}',y:'\u{1F7E8}',r:'\u{1F7E5}'})[G.color(p)]).join('')}\nHow worldly are you?${SITE?`\n${SITE}#d${DAY}-${t}`:''}`}
+function text(){const s=rec().s,t=G.sum(s);return`I got ${t} out of 100. ${G.rank(t)[0]}.\n${s.map(p=>({g:'\u{1F7E9}',y:'\u{1F7E8}',r:'\u{1F7E5}'})[G.color(p)]).join('')}\nHow worldly are you?${SITE?` Beat me: ${SITE}#d${DAY}-${t}`:''}\nButterclaw World Test #${DAY}`}
 // The picture people send: their score, their title and their map.
 function picture(){const o=document.createElement('canvas');o.width=1080;o.height=1350;const keep=c,t=G.sum(rec().s);c=o.getContext('2d');c.fillStyle='#fbf6e6';c.fillRect(0,0,1080,1350);c.save();drawMap({x:8,y:13,z:3.02},1080,560,{got:save.got,thick:5});c.restore();c.fillStyle=INK;c.fillRect(0,556,1080,12);
   c.save();c.translate(880,775);c.scale(132,132);crawfish(0,0,.08,{size:1});c.restore();c.fillStyle=INK;c.textBaseline='alphabetic';c.font='400 330px Anton,Impact,sans-serif';c.fillText(t,60,930);const w=c.measureText(t).width;c.font='400 70px Anton,Impact,sans-serif';c.fillText('/100',80+w,930);
@@ -230,7 +236,7 @@ async function share(){
   hit('share');
   const b=$('share'),t=text();
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{const f=new File([await new Promise(r=>picture().toBlob(r,'image/png'))],'butterclaw.png',{type:'image/png'}),d={text:t,files:[f]};await navigator.share(navigator.canShare?.(d)?d:{text:t});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it to them.'}catch{const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=5;p.setAttribute('aria-label','Your result');p.style.cssText='width:100%;margin-top:12px;font:16px sans-serif;padding:8px';b.replaceWith(p);p.select()}
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied. Now paste it to them.'}catch{const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=5;p.setAttribute('aria-label','Your result');p.style.cssText='width:100%;margin-top:12px;font:16px sans-serif;padding:8px';b.replaceWith(p);p.select()}
 }
 function tick(dt){
   clock+=dt;shake=Math.max(0,shake-dt*2.4);slam=Math.max(0,slam-dt*1.6);if(anger>.35)anger=Math.max(.35,anger-dt*.25);if(me.fly){me.t+=dt;me.x+=me.vx*dt;me.y+=me.vy*dt;me.r+=me.vr*dt}
@@ -240,7 +246,7 @@ function tick(dt){
 
 /* ---------- Map touches ---------- */
 const fingers=new Map();let press=null,pinch=0;const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
-function setPin(p){if(p[1]>TOP||p[1]<BOTTOM-3)return;pin=p;$('lock').disabled=false;$('lock').textContent='Lock it in';$('out').disabled=V.z<=fitZ()*1.05&&!VT;sfx('pick')}
+function setPin(p){if(p[1]>TOP||p[1]<BOTTOM-3)return;begin();pin=p;$('lock').disabled=false;$('lock').textContent='Lock it in';$('out').disabled=V.z<=fitZ()*1.05&&!VT;sfx('pick')}
 function zoom(k,x=cw/2,y=mapH/2){const a=toMap(x,y);V.z*=k;clampV(V);const b=toMap(x,y);V.x+=a[0]-b[0];V.y+=a[1]-b[1];clampV(V);VT=null;$('out').disabled=V.z<=fitZ()*1.05}
 cv.onpointerdown=e=>{if(state!=='map'||busy)return;wake();try{cv.setPointerCapture(e.pointerId)}catch{}fingers.set(e.pointerId,at(e));press={at:at(e),far:fingers.size>1?99:0};VT=null;pinch=0};
 cv.onpointermove=e=>{if(!fingers.has(e.pointerId)||state!=='map')return;const p=at(e),was=fingers.get(e.pointerId);fingers.set(e.pointerId,p);if(fingers.size===2){const[a,b]=[...fingers.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(d/pinch,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;return}
@@ -254,7 +260,8 @@ const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()
 function speaker(){$('sound').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>${save.mute?'<path d="m17 9 5 6m0-6-5 6"/>':'<path d="M17 9q2 3 0 6M20 6.500q4 5.500 0 11"/>'}</svg>`;$('sound').setAttribute('aria-label',save.mute?'Turn sound on':'Turn sound off')}
 $('sound').onclick=()=>{save.mute=save.mute?0:1;store();speaker();wake()};
 new ResizeObserver(()=>{size();render()}).observe($('game'));document.fonts?.ready.then(()=>size());
-function open(){DAY=today();T=G.day(DAY);size();done(DAY)?end():home()}
+function open(){DAY=today();T=G.day(DAY);size();done(DAY)?end():Object.values(save.days).some(d=>d.s.length)?home():welcome()}
+function visit(d){DAY=d;T=G.day(d);n=0;stop()}
 speaker();open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==DAY&&(state==='start'||state==='end'))open()});
 let prev=0;function loop(t){if(window.CLIP)return;const dt=Math.min(.05,(t-prev)/1000||0);prev=t;tick(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
