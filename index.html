@@ -63,6 +63,10 @@ button:focus-visible{outline:4px solid #1f5fa8;outline-offset:2px}
 /* ---------- Settings for your own site ---------- */
 // Web address added to shared results. It's whatever address the game is opened at, so a new domain needs no change here.
 const SITE = location.protocol==='https:' ? location.origin + location.pathname.replace(/index\.html$/,'') : '';
+// Visitor counter: the site code from goatcounter.com. No cookies, no names. Empty turns it off.
+const COUNTER = 'butterclawgame';
+const hits=[],hit=name=>{const g=window.goatcounter;if(g&&g.count)g.count({path:name,event:true});else if(COUNTER&&SITE)hits.push(name)};
+if(COUNTER&&SITE&&!window.CLIP){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter=`https://${COUNTER}.goatcounter.com/count`;s.onload=()=>hits.splice(0).forEach(hit);document.head.append(s)}
 const ads = { between(){ return Promise.resolve(); } };   // connect an ad network here: runs once, after the day's fifth stop
 
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cv=$('cv');
@@ -160,7 +164,7 @@ const panel=h=>{$('card').hidden=true;$('stamp').hidden=true;$('play').hidden=fa
 function home(){
   state='start';n=rec().s.length;answer=pin=null;V=clampV({x:10,y:15,z:0});$('where').textContent='';$('play').hidden=true;$('stamp').hidden=true;$('poster').hidden=true;$('card').hidden=false;const first=!Object.keys(save.days).some(k=>save.days[k].s.length);
   $('card').innerHTML=`<h1 style="font-size:clamp(38px,11.5vw,60px)">${dared&&!n?`Your friend got ${dared.score}. Beat it.`:'How worldly are you?'}</h1><p>${n?`You're at stop ${n+1} of 5.`:first||dared?'Five stops around the world. No two alike. One score out of 100.':`Trip ${DAY}. Five new stops.`}</p><button class="w red" id="go">${n?'Keep going':'Start the test'}</button>`;
-  $('go').onclick=()=>{wake();stop()};pips();size();V=clampV({x:10,y:15,z:0});
+  $('go').onclick=()=>{wake();if(!n){hit('start');if(dared)hit('start-from-friend')}stop()};pips();size();V=clampV({x:10,y:15,z:0});
 }
 function stop(){
   n=rec().s.length;if(n>=5)return end();const k=STOPS[n];state=k;busy=false;me={fly:false,scared:0,t:0};anger=0;hole=null;mood=.15;answer=pin=null;$('where').textContent={map:'Find it',say:T.say.lang,table:'',hello:'Hello',number:'How many?'}[k];
@@ -202,7 +206,7 @@ const ISO={japan:'JPN',italy:'ITA',ethiopia:'ETH',georgia:'GEO',france:'FRA',kor
 // p points, what they learn, [word, color], countries to color in, rude: out the window he goes
 function finish(p,fact,w,got,rude){
   const r=rec();r.s.push(p);got.forEach(id=>{if(PLACE[id])save.got[id]=1});if(p<20){(r.miss=r.miss||{})[n]=1}store();w=w||G.word(p);me.scared=p<7?1:0;if(p<7)shake=1;if(p>=14)burst(cw/2,Math.min(tableY,mapH)*.55,22,['#ffd53d','#fffdf4','#cf2f1b'],240);sfx(p>=14?2:p>=7?1:0);stamp(w[0],w[1],state==='map');state='after';pips();
-  $('q')?.remove();document.querySelector('.row')?.remove();const last=r.s.length===5;$('play').insertAdjacentHTML('beforeend',`<div id="after"><p><span style="color:${G.word(p)[1]}">+${p}.</span> ${esc(fact)}</p><button id="next" class="${last||rude?'red':''}">${last?'See your score':rude?'Uh oh':'Next stop'}</button></div>`);live(`${w[0]}. ${p} points. ${fact}`);
+  $('q')?.remove();document.querySelector('.row')?.remove();const last=r.s.length===5;hit('stop-'+r.s.length);if(last)hit('score-'+Math.min(9,Math.floor(G.sum(r.s)/10))+'0s');$('play').insertAdjacentHTML('beforeend',`<div id="after"><p><span style="color:${G.word(p)[1]}">+${p}.</span> ${esc(fact)}</p><button id="next" class="${last||rude?'red':''}">${last?'See your score':rude?'Uh oh':'Next stop'}</button></div>`);live(`${w[0]}. ${p} points. ${fact}`);
   cv.removeAttribute('role');cv.tabIndex=-1;$('next').onclick=()=>{wake();if(rude)return eject();if(last)ads.between().then(()=>{end();sfx('win')});else stop()};$('next').focus({preventScroll:true});size();
 }
 function eject(){
@@ -223,6 +227,7 @@ function picture(){const o=document.createElement('canvas');o.width=1080;o.heigh
   c.save();c.translate(880,775);c.scale(132,132);crawfish(0,0,.08,{size:1});c.restore();c.fillStyle=INK;c.textBaseline='alphabetic';c.font='400 330px Anton,Impact,sans-serif';c.fillText(t,60,930);const w=c.measureText(t).width;c.font='400 70px Anton,Impact,sans-serif';c.fillText('/100',80+w,930);
   c.fillStyle='#cf2f1b';let f=112;do c.font=`400 ${f-=4}px Anton,Impact,sans-serif`;while(c.measureText(G.rank(t)[0]).width>960);c.fillText(G.rank(t)[0],60,1100);rec().s.forEach((p,i)=>{c.fillStyle={g:'#5fbf83',y:'#ffd53d',r:'#e2574a'}[G.color(p)];c.fillRect(64+i*92,1145,74,74);c.lineWidth=8;c.strokeStyle=INK;c.strokeRect(64+i*92,1145,74,74)});c.fillStyle=INK;c.font='700 40px "Fira Sans",sans-serif';c.fillText(`Butterclaw World Test #${DAY}`,60,1295);c=keep;return o}
 async function share(){
+  hit('share');
   const b=$('share'),t=text();
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{const f=new File([await new Promise(r=>picture().toBlob(r,'image/png'))],'butterclaw.png',{type:'image/png'}),d={text:t,files:[f]};await navigator.share(navigator.canShare?.(d)?d:{text:t});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it to them.'}catch{const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=5;p.setAttribute('aria-label','Your result');p.style.cssText='width:100%;margin-top:12px;font:16px sans-serif;padding:8px';b.replaceWith(p);p.select()}
