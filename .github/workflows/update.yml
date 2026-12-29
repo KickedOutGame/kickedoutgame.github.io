@@ -3,7 +3,7 @@ on:
   schedule: [{ cron: "23 * * * *" }]
   workflow_dispatch:
   push: { paths: [".github/workflows/update.yml", "tools/update.sh"] }
-permissions: { contents: write, pages: write }
+permissions: { contents: write }
 concurrency: update
 jobs:
   copy:
@@ -20,5 +20,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "Copy the latest game ($(git -C /tmp/game rev-parse --short HEAD))"
           git push
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
-        env: { GH_TOKEN: "${{ github.token }}" }
