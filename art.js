@@ -21,7 +21,7 @@ function crawfish(x,y,rot,o={}){ // o: size, flail 0-1, scream 0-1
 
 const ink=(w=.05)=>{c.lineWidth=w;c.strokeStyle=INK;c.lineJoin=c.lineCap='round';c.stroke()},el=(x,y,a,b,f,w,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,7);if(f){c.fillStyle=f;c.fill()}if(w)ink(w)},poly=(p,f,w)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=f;c.fill();if(w)ink(w)};
 // Who's at the table: each country's own well-known animal. down: how much of the drawing the table hides
-const HOST={crane:{down:.3},wolf:{down:.3},lion:{down:.42},dog:{down:.2},rooster:{down:.2},tiger:{down:.3},elephant:{down:.25},axolotl:{down:.08},horse:{down:.35}};
+const HOST={crane:{down:.3},wolf:{down:.3},lion:{down:.42},dog:{down:.2},rooster:{down:.2},tiger:{down:.3},elephant:{down:.25},axolotl:{down:.08},horse:{down:.35},cow:{down:.3},kiwi:{down:.2}};
 // Stands on y=0, at most w by h. mood: 1 hops for joy, 0 waits, -1 shakes with rage
 function host(k,mo,w,h){const d=HOST[k].down,mad=Math.max(0,-mo),joy=Math.max(0,mo-.4),i=img(k);if(!i.naturalWidth)return;c.save();c.translate(mad*Math.sin(clock*46)*.07,-joy*Math.abs(Math.sin(clock*7))*.3);c.rotate(mad*Math.sin(clock*39)*.02+Math.sin(clock*1.7)*.006);
   const s=Math.min(w/i.naturalWidth,h/i.naturalHeight/(1-d))*(1+mad*.1),H=i.naturalHeight*s;stand(k,0,H*d,i.naturalWidth*s,H);c.restore()}

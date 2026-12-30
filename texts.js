@@ -59,6 +59,18 @@ const TEXTS=[
  ['he brought out mint tea and i said no thanks im full. you do not say no to the tea','The tea is how they welcome you.','https://www.gadventures.com/blog/mint-tea-morocco/'],
  ['theres nine miles of water and then spain. im on the not spain side','At the narrowest point it\'s about nine miles across.','https://en.wikipedia.org/wiki/Strait_of_Gibraltar'],
  ['the pot with the pointy lid is called a tagine. was called. i broke it','A tagine.','https://en.wikipedia.org/wiki/Tajine']]},
+{at:'NLD',host:'cow',plate:'#e8b04a',t:[
+ ['its her birthday so i congratulated her. turns out i was supposed to congratulate everybody else in the room too','At a birthday party you congratulate everyone, not just the person whose birthday it is.','https://dutchreview.com/culture/dutch-birthday-traditions/'],
+ ['they put chocolate sprinkles on bread for breakfast. you need butter so they stick. everybody looked at my head','Hagelslag goes on buttered bread, for breakfast or lunch.','https://en.wikipedia.org/wiki/Hagelslag'],
+ ['i stopped on the red path to look at a duck and like forty bikes rang their bells at me','The red path is usually the bike lane. Stay off it on foot.','https://dutchreview.com/expat/walking-in-amsterdam-tourist-tips'],
+ ['a quarter of this country is lower than the sea. everybody is so calm about it','About 26 percent of the land is below sea level.','https://www.expatica.com/nl/about/basics/30-interesting-facts-about-the-netherlands-108857/'],
+ ['a cow threw me into some tulips and now im looking up at a windmill. ok i think i know this one','It grows more tulip bulbs than any other country, and windmills helped drain the land for over 600 years.','https://kids.nationalgeographic.com/geography/countries/article/netherlands']]},
+{at:'NZL',host:'kiwi',plate:'#9ccf6a',t:[
+ ['they said bring a plate so i brought a plate. it was supposed to have food on it','"Bring a plate" means bring some food to share.','https://www.live-work.immigration.govt.nz/live-in-new-zealand/tips-for-settling-in/customs-communication'],
+ ['i sat up on the table to tell a story. you do not sit where the food goes. she moved the potatoes','In M\u0101ori custom you don\'t sit on tables, especially ones used for food.','https://www.wgtn.ac.nz/maori-hub/rauemi/tikanga-tips'],
+ ['she said dinner was buried in the yard so i said im sorry for your loss','A h\u0101ng\u012b is food cooked over hot stones in a pit covered with earth. It\'s made for big occasions.','https://en.wikipedia.org/wiki/H%C4%81ng%C4%AB'],
+ ['theres like four sheep for every person here. nobody has introduced me to mine','There were about 4.5 sheep per person in 2024.','https://www.rnz.co.nz/news/top/560252/gap-between-people-and-sheep-rapidly-closing'],
+ ['a kiwi threw me out. the bird not the fruit. i landed over by the hobbit houses','The hobbit village from The Lord of the Rings was built on a farm here, and people still visit it.','https://teara.govt.nz/node/107804']]},
 ];
 // What he does when you guess one of these and it's the wrong country. Finishes "you said ___ so i".
-const TRIED={FRA:'put my bread right on the tablecloth',ITA:'ordered an espresso',JPN:'put my shoes by the door and didnt tip',ETH:'asked for two more coffees',MEX:'said provecho to a stranger',KOR:'waited for the oldest guy to eat first',GEO:'held my glass up for eleven minutes',THA:'tucked all my feet in',MAR:'said yes to more tea'};
+const TRIED={FRA:'put my bread right on the tablecloth',ITA:'ordered an espresso',JPN:'put my shoes by the door and didnt tip',ETH:'asked for two more coffees',MEX:'said provecho to a stranger',KOR:'waited for the oldest guy to eat first',GEO:'held my glass up for eleven minutes',THA:'tucked all my feet in',MAR:'said yes to more tea',NLD:'congratulated everybody in the room',NZL:'brought a plate with food on it'};
