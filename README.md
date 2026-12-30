@@ -1,6 +1,6 @@
 # Butterclaw World Test
 
-Where's Butterclaw? A free daily guessing game.
+Kicked Out. A free daily guessing game.
 
 **Play: https://butterclawgame.github.io**
 

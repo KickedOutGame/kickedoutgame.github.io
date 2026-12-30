@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Where's Butterclaw? A daily guessing game</title>
-<meta name="description" content="A crawfish got thrown out of dinner and doesn't know what country he's in. Read his texts and find him in five guesses. Free, new every day.">
-<meta property="og:title" content="Where's Butterclaw?"><meta property="og:description" content="He got thrown out of dinner again and doesn't know what country he's in. You get five guesses."><meta property="og:type" content="website"><meta property="og:url" content="https://butterclawgame.github.io/">
+<title>Kicked Out: a daily guessing game</title>
+<meta name="description" content="Your friend got kicked out of dinner and doesn't know what country he's in. Read his texts and find him in five guesses. Free, new every day.">
+<meta property="og:title" content="Kicked Out"><meta property="og:description" content="He got kicked out of dinner and doesn't know what country he's in. You get five guesses."><meta property="og:type" content="website"><meta property="og:url" content="https://butterclawgame.github.io/">
 <meta property="og:image" content="https://butterclawgame.github.io/brand/link.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#17130f">
 <link rel="canonical" href="https://butterclawgame.github.io/">
 <link rel="icon" href="brand/icon-180.png"><link rel="apple-touch-icon" href="brand/icon-180.png">
@@ -29,12 +29,10 @@ button:focus-visible,input:focus-visible{outline:4px solid #1f5fa8;outline-offse
 #ask{display:flex;gap:8px;padding:9px 10px max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #17130f33}#who{flex:1;height:50px;padding:0 16px;border:2px solid var(--ink);border-radius:25px;background:#fff;color:var(--ink);font:600 17px/1 var(--type)}#who::placeholder{color:#6b655d}
 #hint{position:absolute;left:0;right:0;bottom:100%;display:grid;background:#fff;border-top:1px solid #17130f33;z-index:4}#hint button{min-height:46px;border-radius:0;background:#fff;color:var(--ink);text-align:left;font-weight:700}#hint button:hover{background:#fff3c9}
 #out{position:absolute;right:10px;bottom:78px;min-height:38px;padding:0 14px;font-size:14px;background:#fff;color:var(--ink);z-index:3}
-#cv{position:absolute;touch-action:none;display:block;left:0;width:100%}.find #cv{bottom:calc(69px + max(0px,env(safe-area-inset-bottom) - 10px));height:clamp(176px,33dvh,300px);z-index:2}.dine #cv,.end #cv{inset:0;height:100%}
-.dine #chat,.end #chat{display:none}
-#title{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top));font:900 24px/1.1 var(--type);letter-spacing:-.02em}
-#stamp{position:absolute;left:50%;top:26%;padding:4px 20px 8px;background:#fff;font:900 clamp(32px,10.5vw,58px)/1.1 var(--type);letter-spacing:-.03em;white-space:nowrap;transform:translate(-50%,-50%) rotate(-4deg);animation:slam .22s ease-out;pointer-events:none;z-index:6}
-@keyframes slam{0%{transform:translate(-50%,-50%) rotate(-9deg) scale(1.5);opacity:0}100%{transform:translate(-50%,-50%) rotate(-4deg) scale(1)}}
-#card{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100% - 90px);overflow:auto;padding:18px 18px 15px;background:#fff;border-radius:6px}#card h1{margin:0;font:900 clamp(32px,9.6vw,50px)/1.03 var(--type);letter-spacing:-.035em;text-wrap:balance}#big{display:flex;align-items:center;gap:14px}#big b{flex:none;font:900 clamp(56px,17vw,78px)/.9 var(--type);letter-spacing:-.05em}#big span{font:900 clamp(24px,7vw,34px)/1.05 var(--type);letter-spacing:-.02em}#big small{display:block;margin-top:5px;font:600 16px/1.25 var(--type);letter-spacing:0}#card p{margin:8px 0 0;font-size:17px;font-weight:600}#card .w{width:100%;margin-top:12px}#card .small{font-size:15px;font-weight:500}
+#cv{position:absolute;touch-action:none;display:block;left:0;width:100%}.find #cv{bottom:calc(69px + max(0px,env(safe-area-inset-bottom) - 10px));height:clamp(176px,33dvh,300px);z-index:2}.end #cv{inset:0;height:100%}
+.end #chat{display:none}
+
+#card{position:absolute;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100% - 170px);overflow:auto;padding:18px 18px 15px;background:#fff;border-radius:6px}#card h1{margin:0;font:900 clamp(32px,9.6vw,50px)/1.03 var(--type);letter-spacing:-.035em;text-wrap:balance}#big{display:flex;align-items:center;gap:14px}#big b{flex:none;font:900 clamp(56px,17vw,78px)/.9 var(--type);letter-spacing:-.05em}#big span{font:900 clamp(24px,7vw,34px)/1.05 var(--type);letter-spacing:-.02em}#big small{display:block;margin-top:5px;font:600 16px/1.25 var(--type);letter-spacing:0}#card p{margin:8px 0 0;font-size:17px;font-weight:600}#card .w{width:100%;margin-top:12px}#card .small{font-size:15px;font-weight:500}
 .sq{display:flex;gap:6px;margin-top:12px}.sq i{width:30px;height:30px;border-radius:50%}.g{background:#2fa866}.y{background:#f2a900}.r{background:var(--red)}.n{background:#ddd}
 #card h2{margin:18px 0 0;font:900 20px/1.1 var(--type)}#card ol{margin:6px 0 0;padding:0;list-style:none}#card li{padding:8px 0;border-top:1px solid #17130f2e;font-size:15px;line-height:1.35}#card li q{display:block;font-style:italic;quotes:none}#card a{color:inherit}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#cv:focus-visible{outline:4px solid #1f5fa8;outline-offset:-4px}
@@ -45,11 +43,11 @@ button:focus-visible,input:focus-visible{outline:4px solid #1f5fa8;outline-offse
 <body>
 <div id="game" class="find">
   <div id="chat">
-    <div id="top"><img src="brand/icon-180.png" alt=""><div><b>Where's Butterclaw?</b><span id="status"></span></div><button id="sound"></button></div>
-    <div id="thread" role="log" aria-label="Texts from Butterclaw"></div>
+    <div id="top"><img src="brand/icon-180.png" alt=""><div><b>Kicked Out</b><span id="status"></span></div><button id="sound"></button></div>
+    <div id="thread" role="log" aria-label="Texts from your friend"></div>
     <div id="dock"><div id="hint" hidden></div><div id="mapbox"></div><button id="out" hidden>Zoom out</button><form id="ask" autocomplete="off"><input id="who" type="text" placeholder="Tap the map or type it" aria-label="What country is he in?" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="red" id="send" disabled>Send</button></form></div>
   </div>
-  <canvas id="cv" aria-hidden="true"></canvas><div id="title" hidden></div><div id="stamp" hidden></div><div id="card" hidden></div><p id="live" aria-live="polite"></p>
+  <canvas id="cv" aria-hidden="true"></canvas><div id="card" hidden></div><p id="live" aria-live="polite"></p>
 </div>
 <script>
 /* ---------- Settings for your own site ---------- */
@@ -111,87 +109,59 @@ const N=LAND.length,hide=(id,d)=>((LAND.findIndex(l=>l.id===id)*7+d*13)%N).toStr
 const fl=location.hash.match(/^#f(\d+)-((?:[0-9a-z]{2}){1,5})-([12])$/),fg=fl&&fl[2].match(/../g).map(x=>seek(x,+fl[1])),friend=fl&&fg.every(Boolean)?{day:+fl[1],g:fg,end:+fl[3]}:null;
 
 /* ---------- Drawing ---------- */
-let cw=0,ch=0,dpr=1,u=40,mood=0,shake=0,bits=[],me={fly:false},slam=0,tableY=0,hole=null,state='find',sel=null,busy=false;
-const WALLS=['#ffcf3a','#7cc8f0','#ff9d86','#8fd6a8','#c4b0f2'];
-function mode(m){state=m;$('game').className=m;$('card').hidden=m!=='end';$('title').hidden=m!=='dine';$('stamp').hidden=true;size()}
+let cw=0,ch=0,dpr=1,shake=0,state='find',sel=null,busy=false;
+function mode(m){state=m;$('game').className=m;$('card').hidden=m!=='end';size()}
 function size(){const g=$('game').getBoundingClientRect(),b=cv.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);cw=b.width;ch=b.height;const w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-  if(state==='find')mapH=ch;else{tableY=state==='dine'?ch*.84:Math.max(ch*.2,$('card').getBoundingClientRect().top-g.top-6);mapH=ch;u=Math.max(16,Math.min(cw/8.5,(tableY-52)/4.7))}if(cw)clampV(V)}
+  mapH=state==='find'?ch:Math.max(80,$('card').getBoundingClientRect().top-g.top+8);if(cw)clampV(V)}
 function render(){
   if(!ch)return;c.setTransform(dpr,0,0,dpr,0,0);const sh=shake&&!calm.matches?Math.sin(clock*78)*shake*9:0;c.translate(sh,Math.abs(sh)*.4);
-  if(state==='find'){const col={};rec().g.forEach((id,i)=>col[id]=COL[heat(rec().k[i])]);if(sel)col[sel]='#1f5fd0';drawMap(V,cw,ch,{col})}
-  else scene();
-  for(const q of bits){c.globalAlpha=Math.min(1,q.l*2);c.fillStyle=q.c;c.fillRect(q.x-q.r,q.y-q.r,q.r*2,q.r*2)}c.globalAlpha=1;
+  const col={};rec().g.forEach((id,i)=>col[id]=COL[heat(rec().k[i])]);if(state==='end')col[T.at]=COL.g;else if(sel)col[sel]='#1f5fd0';if(state==='end'){c.fillStyle='#8fd0ee';c.fillRect(-20,-20,cw+40,ch+40)}drawMap(V,cw,mapH,{col});
 }
-// Bits of dinner and confetti
-const burst=(x,y,n,col,v=300)=>{for(let i=0;i<n;i++)bits.push({x,y,vx:(Math.random()-.5)*v*2,vy:-Math.random()*v*1.3,r:2+Math.random()*4,l:.5+Math.random()*.7,c:Array.isArray(col)?col[i%col.length]:col})};
-function scene(){
-  const U=u,wall=WALLS[(DAY*2+1)%5];c.fillStyle=wall;c.fillRect(-20,-20,cw+40,ch+40);
-  c.save();c.translate(cw/2,tableY-U*.35);c.scale(U,U);
-  // the window he leaves through
-  c.save();c.translate(3.05,-3);poly([[-1.02,-1.3],[1.02,-1.3],[1.02,1.05],[-1.02,1.05]],'#fff');poly([[-.86,-1.14],[.86,-1.14],[.86,.89],[-.86,.89]],'#1f3f78');el(.38,-.62,.27,.27,'#fff3c9');if(!hole)poly([[-.06,-1.14],[.06,-1.14],[.06,.89],[-.06,.89]],'#fff'),poly([[-.86,-.16],[.86,-.16],[.86,-.04],[-.86,-.04]],'#fff');else for(const[x,y,a]of[[-.62,-.9,.3],[.66,-.85,1.2],[-.64,.66,2],[.6,.7,.7]]){c.save();c.translate(x,y);c.rotate(a);poly([[-.24,-.2],[.26,0],[-.1,.26]],'#bfe6f7');c.restore()}c.restore();
-  c.save();c.translate(-.2,slam>0?-Math.sin(slam*3.1)*.3:0);host(T.host,mood,7.6,(tableY-U*.35-60)/U);c.restore();c.restore();
-  c.fillStyle='#fff';c.fillRect(-20,tableY-U*.35,cw+40,ch);c.fillStyle=['#1f4fa0','#12684a','#6b2a6e','#e23a22','#b8461f'][DAY%5];c.fillRect(-20,tableY-U*.22,cw+40,ch);
-  c.save();c.translate(cw/2,tableY-U*.42);c.scale(U,U);for(const x of[-3,3]){el(x,.02,1.05,.25,'#fff',.03);el(x,-.05,.74,.18,T.plate,.03)}c.restore();
-  // him, at your end of the table, in the air when he's been rude
-  if(me.fly&&me.y>-200){const s=Math.min(52,cw/8);c.save();c.translate(me.x,me.y);c.scale(s,s);crawfish(0,0,me.r,{flail:1,scream:1,size:1.25*Math.max(.35,1-me.t*.55)});c.restore()}
-}
-
-
 /* ---------- The chat ---------- */
-const live=t=>{$('live').textContent=t},stamp=(t,col)=>{const s=$('stamp');s.hidden=true;void s.offsetWidth;s.textContent=t;s.style.color=col;s.hidden=false};
+const live=t=>{$('live').textContent=t};
 function say(who,text,cls=''){const p=document.createElement('div');p.className=who+(cls?' '+cls:'');p.textContent=text;$('thread').append(p);down();return p}
 const down=()=>{const t=$('thread');t.scrollTop=t.scrollHeight};
 let run=0;const wait=ms=>new Promise(r=>setTimeout(r,calm.matches||window.FAST?0:ms));
 // He types, then the texts land one at a time. A new day or a new guess stops an old one.
 async function types(list){const me=++run;for(const[t,cls]of list){const d=document.createElement('div');d.className='him dots';d.innerHTML='<i></i><i></i><i></i>';$('thread').append(d);down();await wait(500+Math.min(900,t.length*11));d.remove();if(me!==run)return false;document.querySelectorAll('.new').forEach(x=>x.classList.remove('new'));say('him',t,cls);sfx('pick');await wait(250);if(me!==run)return false}return true}
 const nope=(id,km,i)=>{const n=nameOf(id),d=far(km);if(TRIED[id])return`you said ${n} so i ${TRIED[id]}. im ${d} from ${n}`;if(km<=60)return`omg im right next to ${n}. i can see it. wrong side`;if(km<1500)return`not ${n} but youre close. ${d}`;return[`not ${n}. i asked a guy and he laughed. its ${d} away`,`${n}?? thats ${d} from here`,`no. ${n} is ${d} away and im walking`,`its not ${n}. thats ${d} off. are you even looking at the map`][i%4]};
-const START=['i got thrown out of dinner again','ok dont be mad. i got thrown out again','so. i got thrown out of dinner','its happened again. they threw me out','im outside. they threw me out the window this time'];
+const START=['i got kicked out of dinner again','ok dont be mad. i got kicked out again','so. i got kicked out of dinner','its happened again. they kicked me out','im outside. i didnt even get to finish my plate'];
 function chat(){
-  mode('find');busy=false;sel=null;$('who').value='';$('hint').hidden=true;$('out').hidden=true;$('send').disabled=true;$('thread').innerHTML='';hole=null;me={fly:false};V=clampV({x:10,y:15,z:0});const r=rec();r.k=r.k||[];
-  left();const w=document.createElement('div');w.className='when';w.textContent=friend&&friend.day===DAY?(friend.end===1?`Your friend got ${friend.g.length}/5. Can you beat that?`:'Your friend never found him. Can you?'):'Find him in five guesses.';$('thread').append(w);
+  mode('find');busy=false;sel=null;$('who').value='';$('hint').hidden=true;$('out').hidden=true;$('send').disabled=true;$('thread').innerHTML='';V=clampV({x:10,y:15,z:0});const r=rec();r.k=r.k||[];
+  left();const w=document.createElement('div');w.className='when';w.textContent=friend&&friend.day===DAY?(friend.end===1?`Whoever sent you this got ${friend.g.length}/5. Can you beat that?`:'Whoever sent you this never found him. Can you?'):'Your friend got kicked out of dinner. Find him in five guesses.';$('thread').append(w);
   const open=[[START[(DAY-1)%START.length]],['i dont know what country im in. you have to help me']];
   if(!r.g.length){busy=true;open.forEach(o=>say('him',o[0]));types([[T.t[0][0],'new']]).then(ok=>{if(ok){busy=false;$('send').disabled=!sel}})}
   else{open.forEach(o=>say('him',o[0]));say('him',T.t[0][0]);r.g.forEach((id,i)=>{say('you',ask(id));if(id!==T.at){say('him',nope(id,r.k[i],i));if(T.t[i+1])say('him',T.t[i+1][0],i===r.g.length-1?'new':'')}})}
 }
 const left=()=>{const n=5-rec().g.length;$('status').textContent=`Day ${DAY}. ${n} ${n===1?'guess':'guesses'} left`};
+// He goes back in. It never lasts.
+const BACK=['ok im out again','that lasted four minutes','ok so. they kicked me out again','im back outside','new record. i didnt even sit down'];
 const ask=id=>`are you in ${nameOf(id)}?`;
 function choose(id,from){sel=id;$('send').disabled=!id||busy;if(id&&from!=='type'){$('who').value=nameOf(id).replace(/^the /,'');$('hint').hidden=true}if(id){const l=PLACE[id];if(from!=='map')VT=clampV({x:l.mid[0],y:l.mid[1],z:Math.max(V.z,fitZ()*2.6)});$('out').hidden=false}}
 async function guess(){
   if(busy||!sel)return;const r=rec(),id=sel;if(r.g.includes(id)){say('him',`you already said ${nameOf(id)}`);return}busy=true;wake();const i=r.g.length,km=gap(id,T.at);r.g.push(id);r.k.push(Math.round(km));left();if(DAY<today())r.late=1;if(!i){hit('start');if(friend)hit('start-from-friend');if(DAY===today()&&save.t[DAY-1]&&save.t[DAY-1].g.length)hit('back-next-day')}
   sel=null;$('who').value='';$('who').blur();$('send').disabled=true;$('hint').hidden=true;say('you',ask(id));
-  if(id===T.at){r.end=1;save.got[id]=1;store();hit('found-'+r.g.length);sfx(2);const ok=await types([[`wait. YES. ${nameOf(id)}`],['ok im going back in. ill be so normal']]);if(ok){await wait(900);dine()}return}
-  sfx(1);shake=.7;if(r.g.length===5){r.end=2;store();hit('not-found');const ok=await types([[nope(id,km,i)],[`some guy just told me. im in ${nameOf(T.at)}. im going back in`]]);if(ok){await wait(1100);dine()}return}
+  if(id===T.at){r.end=1;save.got[id]=1;store();hit('found-'+r.g.length);sfx(2);const ok=await types([[`wait. YES. ${nameOf(id)}`],['ok im going back in. ill be so normal'],[BACK[DAY%BACK.length]]]);if(ok){await wait(1500);end()}return}
+  sfx(1);shake=.7;if(r.g.length===5){r.end=2;store();hit('not-found');const ok=await types([[nope(id,km,i)],[`some guy just told me. im in ${nameOf(T.at)}. im going back in`],[BACK[DAY%BACK.length]]]);if(ok){await wait(1500);end()}return}
   store();if(km>0&&V.z>fitZ()*1.1)VT=clampV({x:V.x,y:V.y,z:fitZ()*1.6});const ok=await types([[nope(id,km,i)],[T.t[i+1][0],'new']]);if(ok){busy=false;$('send').disabled=!sel}
-}
-
-/* ---------- He goes back in. It never lasts. ---------- */
-function dine(){
-  mood=.6;hole=null;me={fly:false};bits=[];$('title').textContent=nameOf(T.at)[0].toUpperCase()+nameOf(T.at).slice(1);mode('dine');tableY=ch*.84;live(`${nameOf(T.at)}. He goes back in and gets thrown out again.`);const mine=++run;
-  setTimeout(()=>{if(run!==mine)return;mood=-1;slam=1;shake=1;burst(cw/2-u*3,tableY-u*.5,14,T.plate);burst(cw/2+u*3,tableY-u*.5,14,T.plate);sfx(0);stamp('OUT!','#e23a22');setTimeout(()=>run===mine&&eject(),window.FAST?1:650)},window.FAST?1:calm.matches?400:1100);
-}
-function eject(then=end){
-  if(me.fly)return;$('stamp').hidden=true;mood=-1;shake=1;sfx('throw');const S=calm.matches||window.FAST?.01:.75,tx=cw/2+u*3.05,ty=tableY-u*3.4;
-  me={fly:true,t:0,x:cw/2,y:ch-60,r:0,vx:(tx-cw/2)/S,vy:(ty-(ch-60))/S,vr:15};
-  setTimeout(()=>{hole=1;sfx('glass');shake=1.2;burst(tx,ty,30,['#8fd0e8','#fff','#dff1f7'],340);me.y=-999;me.vx=me.vy=0;stamp('Lost again','#e23a22')},S*1000);if(then)setTimeout(then,S<.1?60:1900);
 }
 
 /* ---------- How it went ---------- */
 const LINE=['','First guess. That\'s ridiculous.','Two guesses. He\'s impressed.','Three guesses. He was only a little cold.','Four guesses. He\'d started walking.','Five guesses. He\'d given up on you.','He had to ask a stranger.'];
 const score=r=>(r.end===1?r.g.length:'X')+'/5';
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', then ')+(a.length>1?', then ':'')+a[a.length-1];
-function versus(r){if(!friend||friend.day!==DAY)return'';const f=friend,w=f.g.filter(x=>x!==T.at).map(nameOf),them=f.end===1?f.g.length:9,you=r.end===1?r.g.length:9;return`<p>${you<them?'You beat your friend.':you>them?'Your friend beat you.':'You and your friend tied.'} ${w.length?`They guessed ${esc(list(w))}${f.end===1?' before they got it':' and never got it'}.`:'They got it first try.'}</p>`}
+function versus(r){if(!friend||friend.day!==DAY)return'';const f=friend,w=f.g.filter(x=>x!==T.at).map(nameOf),them=f.end===1?f.g.length:9,you=r.end===1?r.g.length:9;return`<p>${you<them?'You beat them.':you>them?'They beat you.':'You tied.'} ${w.length?`They guessed ${esc(list(w))}${f.end===1?' before they got it':' and never got it'}.`:'They got it first try.'}</p>`}
 function end(){
-  const r=rec(),st=streak(),back=DAY<today(),old=missed();run++;busy=false;mood=-1;hole=1;me={fly:false};
-  $('card').innerHTML=`<div id="big"><b>${score(r)}</b><span>${esc(nameOf(T.at)[0].toUpperCase()+nameOf(T.at).slice(1))}<small>${LINE[r.end===1?r.g.length:6]}</small></span></div><div class="sq" role="img" aria-label="${r.g.length} guesses">${[0,1,2,3,4].map(i=>`<i class="${i<r.g.length?heat(r.k[i]):'n'}"></i>`).join('')}</div>${versus(r)}<button class="w red" id="share">Send it to a friend</button>${back?'<button class="w" id="now">Back to today</button>':old?`<button class="w" id="old">Find him on day ${old}</button>`:''}<p class="small">${st>1?`You've found him ${st} days in a row. `:''}${back?'':`He'll be lost again in ${until()}.`}</p><h2>What happened in there</h2><ol>${T.t.map(t=>`<li><q>${esc(t[0])}</q>${esc(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Source</a></li>`).join('')}</ol>`;
-  mode('end');$('card').scrollTop=0;live($('big').innerText);$('share').onclick=share;if(back)$('now').onclick=()=>visit(today());else if(old)$('old').onclick=()=>{hit('old-day');visit(old)};$('share').focus({preventScroll:true});
+  const r=rec(),st=streak(),back=DAY<today(),old=missed();run++;busy=false;
+  $('card').innerHTML=`<div id="big"><b>${score(r)}</b><span>${esc(nameOf(T.at)[0].toUpperCase()+nameOf(T.at).slice(1))}<small>${LINE[r.end===1?r.g.length:6]}</small></span></div><div class="sq" role="img" aria-label="${r.g.length} guesses">${[0,1,2,3,4].map(i=>`<i class="${i<r.g.length?heat(r.k[i]):'n'}"></i>`).join('')}</div>${versus(r)}<button class="w red" id="share">Send it to a friend</button>${back?'<button class="w" id="now">Back to today</button>':old?`<button class="w" id="old">Find him on day ${old}</button>`:''}<p class="small">${st>1?`You've found him ${st} days in a row. `:''}${back?'':`He'll get kicked out again in ${until()}.`}</p><h2>What happened in there</h2><ol>${T.t.map(t=>`<li><q>${esc(t[0])}</q>${esc(t[1])} <a href="${t[2]}" target="_blank" rel="noopener">Source</a></li>`).join('')}</ol>`;
+  mode('end');{const l=PLACE[T.at];VT=null;V=clampV({x:l.mid[0],y:l.mid[1],z:fitZ()*3.2})}$('card').scrollTop=0;sfx('kick');live($('big').innerText);$('share').onclick=share;if(back)$('now').onclick=()=>visit(today());else if(old)$('old').onclick=()=>{hit('old-day');visit(old)};$('share').focus({preventScroll:true});
 }
-function text(){const r=rec();return`Where's Butterclaw? #${DAY}\n${score(r)} ${r.g.map((_,i)=>({g:'\u{1F7E9}',y:'\u{1F7E8}',r:'\u{1F7E5}'})[heat(r.k[i])]).join('')}${SITE?`\n${SITE}#f${DAY}-${r.g.map(x=>hide(x,DAY)).join('')}-${r.end}`:''}`}
+function text(){const r=rec();return`Kicked Out #${DAY}\n${score(r)} ${r.g.map((_,i)=>({g:'\u{1F7E9}',y:'\u{1F7E8}',r:'\u{1F7E5}'})[heat(r.k[i])]).join('')}${SITE?`\n${SITE}#f${DAY}-${r.g.map(x=>hide(x,DAY)).join('')}-${r.end}`:''}`}
 async function share(){hit('share');const b=$('share'),t=text();
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);b.textContent='Copied. Now paste it to them.'}catch{const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=5;p.setAttribute('aria-label','Your result');p.style.cssText='width:100%;margin-top:12px;font:16px sans-serif;padding:8px';b.replaceWith(p);p.select()}}
 function tick(dt){
-  clock+=dt;shake=Math.max(0,shake-dt*2.4);slam=Math.max(0,slam-dt*1.6);if(me.fly){me.t+=dt;me.x+=me.vx*dt;me.y+=me.vy*dt;me.r+=me.vr*dt}
-  bits=bits.filter(q=>{q.l-=dt;q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});
+  clock+=dt;shake=Math.max(0,shake-dt*2.4);
   if(VT){const k=calm.matches?1:1-Math.exp(-dt*9);V.z*=(VT.z/V.z)**k;V.x+=(VT.x-V.x)*k;V.y+=(VT.y-V.y)*k;if(Math.abs(Math.log(VT.z/V.z))<.004){V={...VT};VT=null}}
 }
 
@@ -214,9 +184,9 @@ const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()
 function speaker(){$('sound').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>${save.mute?'<path d="m17 9 5 6m0-6-5 6"/>':'<path d="M17 9q2 3 0 6M20 6.500q4 5.500 0 11"/>'}</svg>`;$('sound').setAttribute('aria-label',save.mute?'Turn sound on':'Turn sound off')}
 $('sound').onclick=()=>{save.mute=save.mute?0:1;store();speaker();wake()};
 new ResizeObserver(()=>{size();render();if(state==='find')down()}).observe($('game'));document.fonts?.ready.then(()=>size());
-function visit(d){run++;DAY=d;T=pick(d);img('crawfish');img(T.host);done(d)?end():chat()}
+function visit(d){run++;DAY=d;T=pick(d);done(d)?end():chat()}
 function open(){visit(today())}
-speaker();open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==DAY&&state!=='dine'&&!rec().g.length||!document.hidden&&state==='end'&&today()!==DAY)open()});
+speaker();open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==DAY&&!rec().g.length||!document.hidden&&state==='end'&&today()!==DAY)open()});
 let prev=0;function loop(t){if(window.CLIP)return;const dt=Math.min(.05,(t-prev)/1000||0);prev=t;tick(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>
