@@ -25,7 +25,6 @@ const HOST={crane:{down:.3},wolf:{down:.3},lion:{down:.42},dog:{down:.2},rooster
 // Stands on y=0, at most w by h. mood: 1 hops for joy, 0 waits, -1 shakes with rage
 function host(k,mo,w,h){const d=HOST[k].down,mad=Math.max(0,-mo),joy=Math.max(0,mo-.4),i=img(k);if(!i.naturalWidth)return;c.save();c.translate(mad*Math.sin(clock*46)*.07,-joy*Math.abs(Math.sin(clock*7))*.3);c.rotate(mad*Math.sin(clock*39)*.02+Math.sin(clock*1.7)*.006);
   const s=Math.min(w/i.naturalWidth,h/i.naturalHeight/(1-d))*(1+mad*.1),H=i.naturalHeight*s;stand(k,0,H*d,i.naturalWidth*s,H);c.restore()}
-const FOOD={ramen:'#d9822b',spaghetti:'#ffd23f',injera:'#b98b55',khinkali:'#f5ead0',cheese:'#ffe27a',grill:'#8a3b22',curry:'#f0a22e',taco:'#f5c542',tagine:'#d9582b'};
 
 /* ---------- Sound ---------- */
 let ac=null;

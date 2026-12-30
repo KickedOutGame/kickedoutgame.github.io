@@ -1,6 +1,6 @@
 # Butterclaw World Test
 
-How worldly are you? Five stops around the world every day, one score out of 100.
+Where's Butterclaw? A free daily guessing game.
 
 **Play: https://butterclawgame.github.io**
 
