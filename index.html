@@ -148,15 +148,16 @@ const nope=(id,km,i)=>{const n=nameOf(id),d=far(km);if(TRIED[id])return`you said
 const START=['i got thrown out of dinner again','ok dont be mad. i got thrown out again','so. i got thrown out of dinner','its happened again. they threw me out','im outside. they threw me out the window this time'];
 function chat(){
   mode('find');busy=false;sel=null;$('who').value='';$('hint').hidden=true;$('out').hidden=true;$('send').disabled=true;$('thread').innerHTML='';hole=null;me={fly:false};V=clampV({x:10,y:15,z:0});const r=rec();r.k=r.k||[];
-  $('status').textContent=`Day ${DAY}`;const w=document.createElement('div');w.className='when';w.textContent=friend&&friend.day===DAY?(friend.end===1?`Your friend got ${friend.g.length}/5. Can you beat that?`:'Your friend never found him. Can you?'):'Find him in five guesses.';$('thread').append(w);
+  left();const w=document.createElement('div');w.className='when';w.textContent=friend&&friend.day===DAY?(friend.end===1?`Your friend got ${friend.g.length}/5. Can you beat that?`:'Your friend never found him. Can you?'):'Find him in five guesses.';$('thread').append(w);
   const open=[[START[(DAY-1)%START.length]],['i dont know what country im in. you have to help me']];
   if(!r.g.length){busy=true;open.forEach(o=>say('him',o[0]));types([[T.t[0][0],'new']]).then(ok=>{if(ok){busy=false;$('send').disabled=!sel}})}
   else{open.forEach(o=>say('him',o[0]));say('him',T.t[0][0]);r.g.forEach((id,i)=>{say('you',ask(id));if(id!==T.at){say('him',nope(id,r.k[i],i));if(T.t[i+1])say('him',T.t[i+1][0],i===r.g.length-1?'new':'')}})}
 }
+const left=()=>{const n=5-rec().g.length;$('status').textContent=`Day ${DAY}. ${n} ${n===1?'guess':'guesses'} left`};
 const ask=id=>`are you in ${nameOf(id)}?`;
 function choose(id,from){sel=id;$('send').disabled=!id||busy;if(id&&from!=='type'){$('who').value=nameOf(id).replace(/^the /,'');$('hint').hidden=true}if(id){const l=PLACE[id];if(from!=='map')VT=clampV({x:l.mid[0],y:l.mid[1],z:Math.max(V.z,fitZ()*2.6)});$('out').hidden=false}}
 async function guess(){
-  if(busy||!sel)return;const r=rec(),id=sel;if(r.g.includes(id)){say('him',`you already said ${nameOf(id)}`);return}busy=true;wake();const i=r.g.length,km=gap(id,T.at);r.g.push(id);r.k.push(Math.round(km));if(DAY<today())r.late=1;if(!i){hit('start');if(friend)hit('start-from-friend');if(DAY===today()&&save.t[DAY-1]&&save.t[DAY-1].g.length)hit('back-next-day')}
+  if(busy||!sel)return;const r=rec(),id=sel;if(r.g.includes(id)){say('him',`you already said ${nameOf(id)}`);return}busy=true;wake();const i=r.g.length,km=gap(id,T.at);r.g.push(id);r.k.push(Math.round(km));left();if(DAY<today())r.late=1;if(!i){hit('start');if(friend)hit('start-from-friend');if(DAY===today()&&save.t[DAY-1]&&save.t[DAY-1].g.length)hit('back-next-day')}
   sel=null;$('who').value='';$('who').blur();$('send').disabled=true;$('hint').hidden=true;say('you',ask(id));
   if(id===T.at){r.end=1;save.got[id]=1;store();hit('found-'+r.g.length);sfx(2);const ok=await types([[`wait. YES. ${nameOf(id)}`],['ok im going back in. ill be so normal']]);if(ok){await wait(900);dine()}return}
   sfx(1);shake=.7;if(r.g.length===5){r.end=2;store();hit('not-found');const ok=await types([[nope(id,km,i)],[`some guy just told me. im in ${nameOf(T.at)}. im going back in`]]);if(ok){await wait(1100);dine()}return}
