@@ -20,3 +20,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "Copy the latest game ($(git -C /tmp/game rev-parse --short HEAD))"
           git push
+#hrly
